@@ -3,7 +3,7 @@
 // @description  A Luogu Extension by chenyuan3
 // @copyright    2026, chenyuan3
 // @license      MIT
-// @icon         https://chenyuan33.github.io/favicon.png
+// @icon         https://cy3.cc.cd/favicon.ico
 // @updateURL    https://openuserjs.org/meta/chenyuan3/Luogu+_by_cy3.meta.js
 // @downloadURL  https://openuserjs.org/install/chenyuan3/Luogu+_by_cy3.user.js
 // @homepageURL  https://github.com/chenyuan33/luogu-extension
