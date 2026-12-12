@@ -1,0 +1,2 @@
+- 个人主页增加【查看源码】【跳转国际站】【显示用户名颜色】【未实名/封禁/注销的用户查看各项数据】功能。
+- fix bug: got blue nike but not green nike when search a lv4-nike user `@xxyyxyz`.

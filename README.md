@@ -4,21 +4,25 @@ cy3 制作的洛谷插件。[洛谷专栏介绍页面](https://www.luogu.com.cn/
 
 ## 功能介绍
 
-**只支持新前端页面。**
-
-顶边栏右侧增加图标 <img src="https://chenyuan33.github.io/favicon.png" style="width: 32px">，代表插件正在运行。鼠标悬浮时显示的 UI 为**插件设置**和**全局功能**。
+顶边栏右侧增加图标 <img src="https://cy3.cc.cd/favicon.ico" style="width: 32px">，代表插件正在运行。鼠标悬浮时显示的 UI 为**插件设置**和**全局功能**。
 
 ### 插件设置
 
-鼠标悬浮在顶边栏右侧的图标 <img src="https://chenyuan33.github.io/favicon.png" style="width: 32px"> 上，UI 内可用：
+鼠标悬浮在顶边栏右侧的图标 <img src="https://cy3.cc.cd/favicon.ico" style="width: 32px"> 上，UI 内可用：
 
 - 暂无
 
 ### 全局功能
 
-鼠标悬浮在顶边栏右侧的图标 <img src="https://chenyuan33.github.io/favicon.png" style="width: 32px"> 上，UI 内可用：
+鼠标悬浮在顶边栏右侧的图标 <img src="https://cy3.cc.cd/favicon.ico" style="width: 32px"> 上，UI 内可用：
 
 - 用户搜索
+
+### 个人主页
+
+#### 练习情况
+
+- 尝试过的题目中题号增加题目难度对应颜色
 
 ## 安装方式
 

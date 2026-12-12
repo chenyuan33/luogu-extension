@@ -8,7 +8,7 @@
 // @downloadURL  https://openuserjs.org/install/chenyuan3/Luogu+_by_cy3.user.js
 // @homepageURL  https://github.com/chenyuan33/luogu-extension
 // @supportURL   https://github.com/chenyuan33/luogu-extension/issues
-// @version      v1.0.1
+// @version      1.0.2
 // @author       chenyuan3
 // @match        https://www.luogu.com.cn/*
 // @match        https://www.luogu.com/*
@@ -53,14 +53,10 @@ GM_addStyle(`
 		} else {
 			at = location.href.replace('https://www.luogu.com.cn/', '');
 		}
-		if (at === '' || at.startsWith('contest/edit') || at.startsWith('record') || at.startsWith('theme') || at.startsWith('image') || at.startsWith('paste'))
-		{
-			return;
-		}
 		load = () => {
 			document.getElementsByClassName('user-nav')[0].insertAdjacentHTML('afterbegin', `
 				<div id="cy3-ext">
-					<img src="//chenyuan33.github.io/favicon.png" alt="cy3" id="cy3-ext-img" />
+					<img src="https://cy3.cc.cd/favicon.ico" alt="cy3" id="cy3-ext-img" />
 					<div id="cy3-inner">
 						<p><label for="cy3-find-user">搜索用户</label> <input type="text" autocomplete="off" id="cy3-find-user" placeholder="用户名或 UID" /><span id="cy3-find-user-result"></span></p>
 					</div>
@@ -111,7 +107,7 @@ GM_addStyle(`
 									`}
 									${y.ccfLevel ? `
 										<a target="_blank" href="//help.luogu.com.cn/manual/luogu/account/award-certify">
-											<svg class="svg-inline--fa fa-badge-check" data-prefix="fad" data-icon="badge-check" role="img" viewBox="0 0 512 512" aria-hidden="true" style="--fa-primary-color: #fff; --fa-secondary-color: #${[,,,'52c41a','52c41a','52c41a','3498db','3498db','ffc116','ffc116','ffc116'][y.ccfLevel]}); --fa-secondary-opacity: 1;">
+											<svg class="svg-inline--fa fa-badge-check" data-prefix="fad" data-icon="badge-check" role="img" viewBox="0 0 512 512" aria-hidden="true" style="--fa-primary-color: #fff; --fa-secondary-color: #${[,,,'52c41a','52c41a','52c41a','3498db','3498db','ffc116','ffc116','ffc116'][y.ccfLevel]}; --fa-secondary-opacity: 1;">
 												<g class="fa-duotone-group">
 													<path class="fa-secondary" fill="currentColor" d="M0 256C0 292.8 20.7 324.8 51.1 340.9 41 373.8 49 411 75 437s63.3 34 96.1 23.9C187.2 491.3 219.2 512 256 512s68.8-20.7 84.9-51.1C373.8 471 411 463 437 437s34-63.3 23.9-96.1C491.3 324.8 512 292.8 512 256s-20.7-68.8-51.1-84.9C471 138.2 463 101 437 75s-63.3-34-96.1-23.9C324.8 20.7 292.8 0 256 0s-68.8 20.7-84.9 51.1C138.2 41 101 49 75 75s-34 63.3-23.9 96.1C20.7 187.2 0 219.2 0 256zm152.3 41.6c-9.2-9.5-9-24.7 .6-33.9 9.5-9.2 24.7-8.9 33.9 .6l35.8 37 106.1-145.8c7.8-10.7 22.8-13.1 33.5-5.3 10.7 7.8 13.1 22.8 5.3 33.5L244.7 352.7c-4.2 5.7-10.7 9.4-17.8 9.8-7.1 .5-14-2.2-18.9-7.3l-55.7-57.6z"></path>
 													<path class="fa-primary" fill="currentColor" d="M328.7 155.5c7.8-10.7 22.8-13.1 33.5-5.3 10.7 7.8 13.1 22.8 5.3 33.5L244.7 352.7c-4.2 5.7-10.7 9.4-17.8 9.8-7.1 .5-14-2.2-18.9-7.3l-55.7-57.6c-9.2-9.5-9-24.7 .6-33.9 9.5-9.2 24.7-8.9 33.9 .6l35.8 37 106.1-145.8z"></path>
@@ -134,9 +130,27 @@ GM_addStyle(`
 						});
 				}, 1000);
 			};
+			if (/user\/.*\/practice/.test(at)) {
+				const triedFa = document.querySelectorAll('div.l-card')[3];
+				if (triedFa && triedFa.children[0].textContent === '尝试过的题目')
+				{
+					const tried = triedFa.children[1];
+					tried.innerHTML = JSON.parse(document.getElementById('lentille-context').textContent).data.submitted.map(({ type, name, difficulty, pid }) => `<span style="margin-right:1em"><a href="/problem/${pid}" title="${name}" style="font-weight:bolder;color:rgb(var(--lcolor--${[
+						'gray',
+						'red',
+						'orange',
+						'yellow',
+						'green',
+						'cyan',
+						'blue',
+						'purple',
+						'lapis'
+					][difficulty]}-3))">${pid}</a></span>`).join('');
+				}
+			}
 		};
 	}
-    let load_ = () => setTimeout(load, 100);
+    let load_ = () => setTimeout(load, 1000);
     if (document.readyState === 'loading') {
         window.addEventListener('load', load_);
     } else {
